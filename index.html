@@ -8,22 +8,6 @@
   <link rel="icon" type="image/jpeg" href="logo.jpg">
   <meta name="description" content="Professional hardware tools for cybersecurity researchers, penetration testers, embedded developers, and hardware security enthusiasts.">
   <meta name="keywords" content="hardware security, cybersecurity tools, ESP32 probe, UART bridge, RFID NFC lab, IoT security, firmware flashing">
-  <script>
-    (() => {
-      const savedTheme = (() => {
-        try {
-          return localStorage.getItem("rc_theme");
-        } catch (error) {
-          return null;
-        }
-      })();
-      const theme = savedTheme === "light" || savedTheme === "dark"
-        ? savedTheme
-        : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-      document.documentElement.dataset.theme = theme;
-      document.documentElement.style.colorScheme = theme;
-    })();
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -230,8 +214,6 @@
       backdrop-filter: blur(32px) saturate(180%);
     }
 
-    header.nav-hidden { transform: translateY(-88px); }
-
     header::before,
     header::after {
       content: "";
@@ -244,7 +226,6 @@
     header::before {
       z-index: 0;
       background:
-        radial-gradient(280px 90px at var(--nav-mx, 50%) var(--nav-my, 50%), rgba(255, 86, 63, 0.16), rgba(244, 242, 242, 0.06) 45%, transparent 75%),
         radial-gradient(ellipse 46% 120% at 10% 115%, rgba(64, 0, 8, 0.42), transparent 62%),
         radial-gradient(ellipse 42% 110% at 90% 115%, rgba(160, 0, 24, 0.26), transparent 60%);
       opacity: 0.9;
@@ -352,42 +333,10 @@
       opacity: 0;
       pointer-events: none;
       transform: translate3d(var(--nav-glass-x, 0px), var(--nav-glass-y, 0px), 0);
-      transition:
-        transform 400ms var(--ease-spring),
-        width 400ms var(--ease-spring),
-        opacity 180ms ease;
-      will-change: transform, width, height, opacity;
-    }
-
-    nav.links.moving-glass::before {
-      animation: navGlassStretch 400ms var(--ease-spring);
-    }
-
-    @keyframes navGlassStretch {
-      0%, 100% { scale: 1 1; }
-      48% { scale: 1.06 0.98; }
+      transition: none;
     }
 
     nav.links.glass-ready::before { opacity: 1; }
-
-    nav.links::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      z-index: 0;
-      width: 140px;
-      height: 72px;
-      border-radius: 50%;
-      background: radial-gradient(ellipse, rgba(244, 242, 242, 0.12), rgba(160, 0, 24, 0.07) 46%, transparent 76%);
-      opacity: 0;
-      pointer-events: none;
-      transform: translate3d(var(--nav-reflection-x, 0px), var(--nav-reflection-y, 0px), 0);
-      transition: transform 280ms var(--ease), opacity 180ms ease;
-      will-change: transform, opacity;
-    }
-
-    nav.links.pointer-active::after { opacity: 0.62; }
 
     nav.links a {
       position: relative;
@@ -864,20 +813,30 @@
        PHASE 6 — EDITORIAL HERO EXPERIENCE
        ================================================================ */
     .hero.hx {
+      position: relative;
+      isolation: isolate;
       display: block;
       max-width: 1220px;
       width: 100%;
-      padding: clamp(56px, 8vw, 96px) 24px clamp(44px, 6vw, 72px);
+      padding: clamp(32px, 5vw, 64px) 24px;
     }
 
     .hero-layout {
+      position: relative;
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+      grid-template-columns: 1fr;
       align-items: center;
-      gap: clamp(32px, 5vw, 72px);
+      min-height: clamp(460px, 66vh, 640px);
     }
 
-    .hero-content { min-width: 0; }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 860px);
+      min-width: 0;
+      margin: 0 auto;
+      text-align: center;
+    }
 
     .hero-kicker {
       display: inline-flex;
@@ -887,7 +846,7 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--muted-silver);
-      margin-bottom: 18px;
+      margin: 0 auto 18px;
       padding: 6px 12px;
       border-radius: var(--r-tag);
       background: rgba(16, 16, 18, 0.72);
@@ -902,13 +861,12 @@
       height: 6px;
       border-radius: 50%;
       background: var(--inferno);
-      box-shadow: 0 0 8px var(--inferno);
       flex-shrink: 0;
     }
 
     .hero-headline {
       margin: 0 0 22px;
-      max-width: 760px;
+      max-width: 900px;
       font: 700 clamp(2.4rem, 5.2vw, 4.35rem)/1.16 var(--font-head);
       letter-spacing: -0.035em;
       color: var(--soft-white);
@@ -919,12 +877,12 @@
       display: block;
       padding-bottom: 0.08em;
       color: var(--inferno);
-      text-shadow: 0 10px 34px rgba(242, 27, 53, 0.28);
+      text-shadow: none;
     }
 
     .hero-desc {
-      max-width: 600px;
-      margin: 0 0 32px;
+      max-width: 640px;
+      margin: 0 auto 32px;
       color: var(--muted-silver);
       font-size: clamp(1rem, 1.35vw, 1.125rem);
       line-height: 1.72;
@@ -932,6 +890,7 @@
     }
 
     .hero-content .row {
+      justify-content: center;
       margin-top: 0;
       animation: heroReveal 800ms var(--ease) 300ms both;
     }
@@ -948,22 +907,19 @@
     }
 
     .hero-visual {
-      position: relative;
-      width: min(100%, 380px);
+      position: absolute;
+      z-index: 0;
+      top: 50%;
+      left: 50%;
+      width: min(76vw, 620px);
       aspect-ratio: 1;
-      justify-self: end;
-      animation: heroReveal 820ms var(--ease) 200ms both;
+      opacity: 0.14;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
     }
 
     .hero-visual::before {
-      content: "";
-      position: absolute;
-      inset: 8%;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(242, 27, 53, 0.28), rgba(160, 0, 24, 0.12) 48%, transparent 74%);
-      filter: blur(26px);
-      z-index: 0;
-      pointer-events: none;
+      display: none;
     }
 
     .hero-logo-frame {
@@ -973,25 +929,15 @@
       height: 100%;
       display: grid;
       place-items: center;
-      overflow: hidden;
-      background:
-        linear-gradient(155deg, rgba(244, 242, 242, 0.06) 0%, rgba(16, 16, 18, 0.92) 42%, rgba(5, 5, 5, 0.98) 100%);
-      border: 1px solid rgba(244, 242, 242, 0.14);
-      border-radius: 26px;
-      box-shadow:
-        inset 0 1px 0 rgba(244, 242, 242, 0.16),
-        inset 0 -1px 0 rgba(160, 0, 24, 0.35),
-        0 26px 64px rgba(0, 0, 0, 0.65);
+      overflow: visible;
+      background: none;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
     }
 
     .hero-logo-frame::before {
-      content: "";
-      position: absolute;
-      inset: 12px;
-      border-radius: 16px;
-      border: 1px solid rgba(244, 242, 242, 0.06);
-      pointer-events: none;
-      z-index: 2;
+      display: none;
     }
 
     .hero-logo-frame img {
@@ -999,7 +945,7 @@
       width: 90%;
       height: 90%;
       object-fit: contain;
-      filter: drop-shadow(0 12px 28px rgba(160, 0, 24, 0.26));
+      filter: none;
     }
 
     .row {
@@ -2381,7 +2327,7 @@
     /* Responsive Breakpoints */
     @media (max-width: 860px) {
       .hero.hx { padding: 48px 24px 40px; }
-      .hero-layout { grid-template-columns: minmax(0, 1.15fr) minmax(220px, 0.85fr); gap: 28px; }
+      .hero-layout { grid-template-columns: 1fr; gap: 0; }
       .two { grid-template-columns: 1fr; gap: 24px; }
       .fg { grid-template-columns: 1fr 1fr; gap: 24px; }
       .contact-page { padding: 60px 0 54px; }
@@ -2413,10 +2359,10 @@
       .theme-toggle .theme-moon { left: 9px; }
       .theme-toggle .theme-sun { right: 11px; }
       .hero.hx { padding: 40px 16px 32px; }
-      .hero-layout { grid-template-columns: 1fr; gap: 24px; }
+      .hero-layout { grid-template-columns: 1fr; min-height: 480px; gap: 0; }
       .hero-headline { font-size: clamp(2rem, 10vw, 2.75rem); }
       .hero-desc { font-size: 0.96rem; }
-      .hero-visual { display: none; }
+      .hero-visual { display: block; width: min(92vw, 460px); opacity: 0.11; }
       .fg { grid-template-columns: 1fr; }
       .grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
       .store-toolbar { align-items: stretch; flex-direction: column; }
@@ -2457,7 +2403,6 @@
       .rv { opacity: 1 !important; transform: none !important; }
       header::before,
       nav.links::after { display: none; }
-      nav.links.moving-glass::before { animation: none; }
       .contact-hero-rule span { width: 176px; }
       .contact-panel:hover,
       .contact-panel:focus-within,
@@ -2544,13 +2489,6 @@
         0 16px 36px rgba(0, 5, 0, 0.16);
       -webkit-backdrop-filter: blur(32px) saturate(180%);
       backdrop-filter: blur(32px) saturate(180%);
-    }
-
-    :root[data-theme="light"] header::before {
-      background:
-        radial-gradient(280px 90px at var(--nav-mx, 50%) var(--nav-my, 50%), rgba(255, 255, 255, 0.32), transparent 75%),
-        radial-gradient(ellipse 46% 120% at 10% 115%, rgba(255, 170, 0, 0.22), transparent 62%),
-        radial-gradient(ellipse 42% 110% at 90% 115%, rgba(194, 50, 0, 0.16), transparent 60%);
     }
 
     :root[data-theme="light"] header::after {
@@ -2955,7 +2893,7 @@
       border-color: var(--line-strong);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 22px 54px rgba(194, 50, 0, 0.16);
     }
-    :root[data-theme="light"] .hero-logo-frame img { filter: drop-shadow(0 10px 22px rgba(255, 69, 0, 0.2)); }
+    :root[data-theme="light"] .hero-logo-frame img { filter: none; }
 
     /* Transparent logo: no box, blends into the animated background */
     .brand-icon,
@@ -2974,8 +2912,7 @@
       backdrop-filter: none;
     }
     .hero-logo-frame::before { display: none; }
-    .hero-logo-frame img { width: 100%; height: 100%; filter: drop-shadow(0 0 34px rgba(242, 27, 53, 0.28)); }
-    :root[data-theme="light"] .hero-logo-frame img { filter: drop-shadow(0 10px 26px rgba(255, 69, 0, 0.16)); }
+    .hero-logo-frame img { width: 100%; height: 100%; filter: none; }
 </style>
 </head>
 
@@ -2992,21 +2929,6 @@
       </a>
 
       <nav class="links" id="nv" aria-label="Main Navigation"></nav>
-
-      <button type="button" class="theme-toggle" id="themeToggle" role="switch" aria-label="Light theme" aria-checked="false" title="Switch to light theme">
-        <span class="theme-icon theme-moon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path>
-          </svg>
-        </span>
-        <span class="theme-icon theme-sun" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
-          </svg>
-        </span>
-        <span class="theme-knob" aria-hidden="true"></span>
-      </button>
 
       <div class="nav-actions">
         <div class="srch-wrap">
@@ -3321,48 +3243,10 @@
     let navGlassTarget = null;
     let navSectionObserver = null;
     let contactEffectsCleanup = null;
-    let themeSweepTimer = 0;
-    let fluidThemeTarget = null;
 
     const ICON_MENU = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>';
     const ICON_CLOSE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
     const ICON_CHEVRON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>';
-
-    function updateThemeToggle(theme) {
-      const toggle = $("#themeToggle");
-      if (!toggle) return;
-      const isLight = theme === "light";
-      toggle.setAttribute("aria-checked", String(isLight));
-      toggle.title = "Switch to " + (isLight ? "dark" : "light") + " theme";
-    }
-
-    function setTheme(theme) {
-      const root = document.documentElement;
-      root.dataset.theme = theme;
-      root.style.colorScheme = theme;
-      updateThemeToggle(theme);
-      if (fluidThemeTarget) fluidThemeTarget(theme);
-      try {
-        localStorage.setItem("rc_theme", theme);
-      } catch (error) {
-        console.warn("Theme preference could not be saved.", error);
-      }
-    }
-
-    function initThemeToggle() {
-      const toggle = $("#themeToggle");
-      if (!toggle) return;
-      const initialTheme = document.documentElement.dataset.theme === "light" ? "light" : "dark";
-      updateThemeToggle(initialTheme);
-
-      toggle.addEventListener("click", () => {
-        const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-        toggle.classList.add("is-transitioning");
-        window.clearTimeout(themeSweepTimer);
-        themeSweepTimer = window.setTimeout(() => toggle.classList.remove("is-transitioning"), 540);
-        setTheme(nextTheme);
-      });
-    }
 
     function loadCart() {
       try { const s = localStorage.getItem("rc_cart"); if (s) CART = JSON.parse(s); } catch (e) {}
@@ -3873,10 +3757,6 @@
         }
       };
 
-      fluidThemeTarget = theme => {
-        targetLight = theme === "light" ? 1 : 0;
-        start();
-      };
       const updatePointer = event => {
         targetX = Math.max(0, Math.min(1, event.clientX / window.innerWidth));
         targetY = Math.max(0, Math.min(1, event.clientY / window.innerHeight));
@@ -3907,8 +3787,6 @@
         if (!d) return;
         const open = d.classList.toggle("open");
         document.body.classList.toggle("menu-open", open);
-        const hd = $("#hd");
-        if (hd) hd.classList.remove("nav-hidden");
         bg.setAttribute("aria-expanded", String(open));
         bg.setAttribute("aria-label", open ? "Close menu" : "Open menu");
         bg.innerHTML = open ? ICON_CLOSE : ICON_MENU;
@@ -3916,36 +3794,12 @@
 
       const hd = $("#hd");
       if (hd) {
-        let lastScrollY = window.scrollY;
-        let lastScrollTime = performance.now();
         const onScroll = () => {
           const y = window.scrollY;
-          const now = performance.now();
-          const elapsed = Math.max(16, now - lastScrollTime);
-          const delta = y - lastScrollY;
           hd.classList.toggle("scrolled", y > 12);
-
-          const drawer = $("#mobileDrawer");
-          const menuOpen = drawer && drawer.classList.contains("open");
-          if (!menuOpen) {
-            if (y < 12 || delta < -8) hd.classList.remove("nav-hidden");
-            else if (y > 160 && delta > 8 && (Math.abs(delta) / elapsed) > 0.18) hd.classList.add("nav-hidden");
-          } else {
-            hd.classList.remove("nav-hidden");
-          }
-
-          lastScrollY = y;
-          lastScrollTime = now;
         };
         window.addEventListener("scroll", onScroll, { passive: true });
         onScroll();
-
-        hd.addEventListener("pointermove", e => {
-          if (e.pointerType === "touch") return;
-          const r = hd.getBoundingClientRect();
-          hd.style.setProperty("--nav-mx", (e.clientX - r.left) + "px");
-          hd.style.setProperty("--nav-my", (e.clientY - r.top) + "px");
-        }, { passive: true });
       }
 
       const app = $("#app");
@@ -3995,8 +3849,6 @@
       const d = $("#mobileDrawer"), bg = $("#bg");
       if (d) d.classList.remove("open");
       document.body.classList.remove("menu-open");
-      const hd = $("#hd");
-      if (hd) hd.classList.remove("nav-hidden");
       if (bg) {
         bg.setAttribute("aria-expanded", "false");
         bg.setAttribute("aria-label", "Open menu");
@@ -4018,13 +3870,6 @@
       nav.style.setProperty("--nav-glass-width", linkBounds.width + "px");
       nav.style.setProperty("--nav-glass-height", linkBounds.height + "px");
       nav.classList.add("glass-ready");
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        nav.classList.remove("moving-glass");
-        void nav.offsetWidth;
-        nav.classList.add("moving-glass");
-        window.clearTimeout(nav._navStretchTimer);
-        nav._navStretchTimer = window.setTimeout(() => nav.classList.remove("moving-glass"), 420);
-      }
     }
 
     function initNavGlass() {
@@ -4036,18 +3881,7 @@
         const getLink = target => target instanceof Element ? target.closest("a") : null;
         const refresh = () => updateNavGlass(nav.contains(navGlassTarget) ? navGlassTarget : nav.querySelector("a.on"));
 
-        nav.addEventListener("pointermove", event => {
-          if (event.pointerType === "touch") return;
-          const link = getLink(event.target);
-          if (link && nav.contains(link) && link !== navGlassTarget) updateNavGlass(link);
-          const navBounds = nav.getBoundingClientRect();
-          nav.style.setProperty("--nav-reflection-x", (event.clientX - navBounds.left - nav.clientLeft - 70) + "px");
-          nav.style.setProperty("--nav-reflection-y", (event.clientY - navBounds.top - nav.clientTop - 36) + "px");
-          nav.classList.add("pointer-active");
-        }, { passive: true });
-
         nav.addEventListener("pointerleave", () => {
-          nav.classList.remove("pointer-active");
           updateNavGlass(nav.querySelector("a:focus") || nav.querySelector("a.on"));
         });
         nav.addEventListener("focusin", event => {
@@ -4469,7 +4303,7 @@
     }
 
     window.addEventListener("hashchange", route);
-    window.addEventListener("DOMContentLoaded", () => { initThemeToggle(); initFluidAtmosphere(); initChrome(); loadCart(); route(); });
+    window.addEventListener("DOMContentLoaded", () => { initChrome(); loadCart(); route(); });
   </script>
 </body>
 
