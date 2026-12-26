@@ -8,6 +8,12 @@
   <link rel="icon" type="image/jpeg" href="logo.jpg">
   <meta name="description" content="Professional hardware tools for cybersecurity researchers, penetration testers, embedded developers, and hardware security enthusiasts.">
   <meta name="keywords" content="hardware security, cybersecurity tools, ESP32 probe, UART bridge, RFID NFC lab, IoT security, firmware flashing">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RootCircuits">
+  <meta property="og:title" content="RootCircuits — Hardware Built for Security Research">
+  <meta property="og:description" content="Professional hardware tools for cybersecurity researchers, penetration testers, embedded developers, and hardware security enthusiasts.">
+  <meta property="og:image" content="rootkey-matte-black-usb-dongle.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -17,7 +23,7 @@
       color-scheme: dark;
 
       /* Glossy Obsidian x Devil Crimson Token System */
-      --obsidian: #050505;
+      --obsidian: #000000;
       --graphite: #101012;
       --carbon: #19191D;
       --burgundy: #400008;
@@ -858,13 +864,24 @@
       left: 50%;
       width: min(76vw, 620px);
       aspect-ratio: 1;
-      opacity: 0.14;
+      opacity: 0.18;
       pointer-events: none;
       transform: translate(-50%, -50%);
     }
 
     .hero-visual::before {
       display: none;
+    }
+
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: url("logo-dark.png") center / 100% 100% no-repeat;
+      clip-path: inset(73% 0 11%);
+      filter: brightness(1.08) contrast(1.04);
+      pointer-events: none;
     }
 
     .hero-logo-frame {
@@ -890,7 +907,8 @@
       width: 90%;
       height: 90%;
       object-fit: contain;
-      filter: none;
+      clip-path: inset(0 0 25%);
+      filter: brightness(1.08) contrast(1.04);
     }
 
     .row {
@@ -1200,6 +1218,267 @@
       width: 100%;
       height: 100%;
       display: block;
+    }
+
+    .rootkey-detail-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.88fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .rootkey-gallery {
+      position: sticky;
+      top: 104px;
+    }
+
+    .rootkey-gallery-main {
+      aspect-ratio: 16 / 10;
+      display: grid;
+      place-items: center;
+      background: #08090d;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-panel);
+      overflow: hidden;
+      box-shadow: var(--shadow-surface);
+    }
+
+    .rootkey-gallery-main img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    .rootkey-thumbnails {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .rootkey-thumbnail {
+      width: 88px;
+      aspect-ratio: 16 / 10;
+      padding: 3px;
+      border: 1px solid var(--line-crimson);
+      border-radius: 8px;
+      background: #08090d;
+      cursor: pointer;
+    }
+
+    .rootkey-thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .rootkey-product-title {
+      margin: 10px 0 6px;
+      font-size: clamp(2.4rem, 5vw, 4.25rem);
+      line-height: 0.95;
+      letter-spacing: -0.055em;
+    }
+
+    .rootkey-subtitle {
+      color: var(--muted-silver);
+      font: 600 1.05rem/1.4 var(--font-mono);
+    }
+
+    .rootkey-tagline {
+      margin: 18px 0 14px;
+      color: var(--molten);
+      font: 600 1.15rem/1.4 var(--font-head);
+    }
+
+    .rootkey-description {
+      color: var(--muted-silver);
+      line-height: 1.75;
+    }
+
+    .rootkey-description p {
+      margin: 0 0 12px;
+    }
+
+    .rootkey-purchase {
+      margin-top: 22px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-panel);
+      background: rgba(16, 16, 18, 0.72);
+    }
+
+    .rootkey-price-row,
+    .rootkey-qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .rootkey-availability {
+      color: var(--muted-silver);
+      font-size: 0.875rem;
+    }
+
+    .rootkey-qty {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .rootkey-qty button,
+    .rootkey-qty output {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      background: var(--graphite);
+      color: var(--soft-white);
+      font: 600 0.9rem/1 var(--font-mono);
+    }
+
+    .rootkey-qty button {
+      cursor: pointer;
+    }
+
+    .rootkey-qty button:hover {
+      color: var(--molten);
+    }
+
+    .rootkey-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .rootkey-actions .btn {
+      width: 100%;
+    }
+
+    .rootkey-customize-toggle {
+      width: 100%;
+      margin: 0 0 10px;
+    }
+
+    .rootkey-customize-panel {
+      display: none;
+      margin: 0 0 10px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(5, 5, 5, 0.72);
+    }
+
+    .rootkey-customize-panel.open {
+      display: block;
+    }
+
+    .rootkey-customize-label {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--muted-silver);
+      font: 600 0.78rem/1.2 var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .rootkey-color-options {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .rootkey-color-option {
+      display: grid;
+      place-items: center;
+      gap: 7px;
+      min-height: 68px;
+      padding: 8px 4px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--graphite);
+      color: var(--muted-silver);
+      cursor: pointer;
+      font-size: 0.72rem;
+      text-align: center;
+    }
+
+    .rootkey-color-option.selected {
+      border-color: var(--inferno);
+      color: var(--soft-white);
+      background: rgba(64, 0, 8, 0.38);
+    }
+
+    .rootkey-color-swatch {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+    }
+
+    .rootkey-color-swatch.white { background: #f5f5f5; }
+    .rootkey-color-swatch.black { background: #050505; }
+    .rootkey-color-swatch.dual {
+      background: linear-gradient(135deg, #050505 0 50%, #f5f5f5 50% 100%);
+    }
+
+    .rootkey-highlight-grid,
+    .rootkey-included-grid,
+    .rootkey-library-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .rootkey-highlight-card,
+    .rootkey-included-card,
+    .rootkey-library-card {
+      border: 1px solid var(--line);
+      border-radius: var(--r-card);
+      background: rgba(16, 16, 18, 0.72);
+      padding: 20px;
+    }
+
+    .rootkey-highlight-card b,
+    .rootkey-included-card b,
+    .rootkey-library-card b {
+      display: block;
+      color: var(--soft-white);
+      margin-bottom: 8px;
+    }
+
+    .rootkey-highlight-card p,
+    .rootkey-included-card p,
+    .rootkey-library-card p {
+      color: var(--muted-silver);
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    .rootkey-feature-list {
+      columns: 2;
+      column-gap: 28px;
+      padding-left: 18px;
+      color: var(--muted-silver);
+      line-height: 1.8;
+    }
+
+    .rootkey-feature-list li {
+      break-inside: avoid;
+      margin-bottom: 4px;
+    }
+
+    .rootkey-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 18px;
     }
 
     /* ================================================================
@@ -2094,7 +2373,7 @@
 
     /* Footer */
     footer {
-      --footer-bg: #050505;
+      --footer-bg: var(--obsidian);
       --footer-text: #F4F2F2;
       --footer-muted: #A4A4AA;
       --footer-divider: rgba(244, 242, 242, 0.12);
@@ -2197,9 +2476,19 @@
       animation: revealUp 520ms var(--ease) var(--rv-delay, 0ms) both;
     }
 
+    .rv-image { transform: none; }
+    .rv-image.in { animation: revealFade 460ms var(--ease) var(--rv-delay, 0ms) both; }
+    .rv-button { transform: none; }
+    .rv-button.in { animation: revealFade 420ms var(--ease) var(--rv-delay, 0ms) both; }
+
     @keyframes revealUp {
       from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: none; }
+    }
+
+    @keyframes revealFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     /* Cart Drawer */
@@ -2376,6 +2665,11 @@
       .hero.hx { padding: 48px 24px 40px; }
       .hero-layout { grid-template-columns: 1fr; gap: 0; }
       .two { grid-template-columns: 1fr; gap: 24px; }
+      .rootkey-detail-layout { grid-template-columns: 1fr; gap: 24px; }
+      .rootkey-gallery { position: static; }
+      .rootkey-highlight-grid,
+      .rootkey-included-grid,
+      .rootkey-library-grid { grid-template-columns: 1fr; }
       .footer-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 30px; }
       .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 30px; }
       .contact-page { padding: 60px 0 54px; }
@@ -2398,6 +2692,12 @@
     @media (max-width: 560px) {
       .wrap { padding: 0 16px; }
       .nav { gap: 10px; }
+      .rootkey-gallery-main { aspect-ratio: 16 / 11; }
+      .rootkey-product-title { font-size: 2.65rem; }
+      .rootkey-feature-list { columns: 1; }
+      .rootkey-info-grid { grid-template-columns: 1fr; }
+      .rootkey-purchase { padding: 14px; }
+      .rootkey-actions .btn { min-height: 46px; }
       .brand { gap: 8px; font-size: 1rem; }
       .brand-icon { width: 32px; height: 32px; }
       .nav-actions { gap: 6px; }
@@ -2405,7 +2705,8 @@
       .hero-layout { grid-template-columns: 1fr; min-height: 480px; gap: 0; }
       .hero-headline { font-size: clamp(2rem, 10vw, 2.75rem); }
       .hero-desc { font-size: 0.96rem; }
-      .hero-visual { display: block; width: min(92vw, 460px); opacity: 0.11; }
+      .hero-visual { display: block; width: min(92vw, 460px); opacity: 0.18; }
+      .hero-visual::after { transform: translateY(clamp(24px, calc(206px - 32vw), 80px)); }
       .footer-benefits { grid-template-columns: 1fr 1fr; gap: 22px 18px; padding-top: 28px; padding-bottom: 26px; }
       .footer-grid { grid-template-columns: 1fr; gap: 30px; padding-top: 32px; }
       .footer-legal { grid-template-columns: 1fr; gap: 10px; }
@@ -2446,6 +2747,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; animation: none !important; }
+      html { scroll-behavior: auto; }
       .rv { opacity: 1 !important; transform: none !important; }
       header::before,
       nav.links::after { display: none; }
@@ -2477,7 +2779,7 @@
       backdrop-filter: none;
     }
     .hero-logo-frame::before { display: none; }
-    .hero-logo-frame img { width: 100%; height: 100%; filter: none; }
+    .hero-logo-frame img { width: 100%; height: 100%; filter: brightness(1.08) contrast(1.04); }
 
     /* ===== Full-length expanded navbar ===== */
     html { scroll-padding-top: 108px; }
@@ -2910,6 +3212,61 @@
       .cookie-preferences-actions #cookieSavePreferences { grid-column: 1 / -1; }
       .cookie-preferences-actions .cookie-button { width: 100%; padding: 0 8px; white-space: normal; }
     }
+
+    /* ===== Premium smooth scrolling ===== */
+    html { scrollbar-width: thin; scrollbar-color: var(--crimson) transparent; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--crimson), var(--burgundy));
+      border: 2px solid transparent;
+      border-radius: 10px;
+      background-clip: padding-box;
+    }
+
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 130;
+      pointer-events: none;
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      background: linear-gradient(90deg, var(--crimson), var(--molten));
+      box-shadow: 0 0 12px rgba(242, 27, 53, 0.55);
+    }
+    :root[data-theme="light"] #scrollProgress { box-shadow: 0 0 12px rgba(255, 69, 0, 0.45); }
+
+    /* Softer, longer reveals that settle with an expo ease */
+    .rv { opacity: 0; transform: translateY(32px) scale(0.985); }
+    .rv.in {
+      opacity: 1;
+      transform: none;
+      animation: rvIn 900ms cubic-bezier(0.16, 1, 0.3, 1) var(--rv-delay, 0ms) backwards;
+    }
+    @keyframes rvIn {
+      from { opacity: 0; transform: translateY(32px) scale(0.985); }
+      to { opacity: 1; transform: none; }
+    }
+    .card.rv.in:hover { transform: translateY(-3px); }
+
+    /* Hero depth: the logo drifts and the text lifts as you scroll */
+    .hero.hx { --hero-p: 0; }
+    .hero-visual {
+      transform: translate(-50%, calc(-50% + var(--hero-p) * 80px)) scale(calc(1 + var(--hero-p) * 0.08));
+      will-change: transform;
+    }
+    .hero-content {
+      transform: translateY(calc(var(--hero-p) * -40px));
+      opacity: calc(1 - var(--hero-p) * 0.6);
+      will-change: transform, opacity;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-visual { transform: translate(-50%, -50%); }
+      .hero-content { transform: none; opacity: 1; }
+    }
 </style>
 </head>
 
@@ -2997,7 +3354,7 @@
   <aside class="cookie-consent-banner" id="cookieConsentBanner" aria-labelledby="cookieBannerHeading" hidden>
     <div class="cookie-banner-copy">
       <h2 id="cookieBannerHeading">Your Privacy Matters</h2>
-      <p>We use essential browser storage to keep ROOTCIRCUITS working properly. With your permission, we may also use optional cookies to improve your experience and understand website usage. <a href="#/privacy">Privacy Policy</a></p>
+      <p>Essential browser storage keeps ROOTCIRCUITS working properly. Firebase Analytics is optional and runs only if you accept the Analytics category. You can review or change your choices at any time. <a href="#/privacy">Privacy Policy</a></p>
     </div>
     <div class="cookie-banner-actions">
       <button type="button" class="cookie-button cookie-button-primary" id="cookieAcceptAll">Accept All</button>
@@ -3032,7 +3389,7 @@
         <div class="cookie-category">
           <div class="cookie-category-copy">
             <h3>Analytics Cookies</h3>
-            <p>Optional. Used only if an analytics service is integrated; no analytics service is currently active.</p>
+            <p>Optional. Firebase Analytics is initialized only after you explicitly allow this category.</p>
           </div>
           <label class="cookie-switch">
             <input type="checkbox" id="cookieAnalyticsToggle" role="switch" aria-label="Allow analytics cookies">
@@ -3071,71 +3428,166 @@
 
     const PRODUCTS = [
       {
-        id: "hackheld-vega-ii",
-        name: "HackHeld Vega II",
-        image: "hackhelld.png",
-        cat: "IoT Security",
-        price: 2499,
+        id: "rootkey",
+        name: "ROOTKEY",
+        image: "rootkey-matte-black-usb-dongle.png",
+        gallery: ["rootkey-matte-black-usb-dongle.png"],
+        cat: "USB HID Automation",
+        price: 699,
         stock: true,
         isNew: true,
         feat: true,
-        short: "A portable ESP8266 handheld for wireless networking education and hardware exploration, with an integrated OLED and six-button control layout.",
-        key: "ESP8266 D1 Mini · OLED · Six physical controls",
+        short: "Small Device. Powerful Automation. A compact Digispark ATtiny85 USB HID device for keyboard automation and authorized hardware learning.",
+        key: "Digispark ATtiny85 · USB HID · 20 Educational Examples",
+        detailSubtitle: "Programmable USB HID Device<br>(Digispark ATtiny85)",
+        tagline: "Small Device. Powerful Automation.",
+        detailDescription: [
+          "Meet ROOTKEY, a compact USB HID automation device developed by RootCircuits.",
+          "Powered by the Digispark ATtiny85 microcontroller, ROOTKEY provides an accessible platform for exploring USB Human Interface Device technology and programmable keyboard interactions.",
+          "Designed for cybersecurity enthusiasts, developers, hardware learners, and security researchers, ROOTKEY makes it easier to experiment with keyboard automation and USB HID functionality.",
+          "With access to 20 documented educational payload examples and beginner-friendly setup instructions, ROOTKEY provides a practical starting point for understanding programmable USB devices.",
+          "Whether you are exploring microcontroller programming, learning USB HID fundamentals, or experimenting in an authorized cybersecurity laboratory, ROOTKEY brings hardware and automation together in one compact device."
+        ],
         features: [
-          "Integrated OLED display for a compact, portable interface",
-          "Six physical navigation buttons and RGB LED indicator",
-          "ESP8266 D1 Mini platform for development and experimentation",
-          "USB-powered programming and custom firmware support"
+          "Digispark ATtiny85-based hardware",
+          "USB HID keyboard-emulation functionality with compatible firmware",
+          "Pre-configured firmware, subject to final firmware verification",
+          "Access to 20 educational payload examples",
+          "Compact and portable design",
+          "Customizable firmware",
+          "Beginner-friendly programming documentation",
+          "USB HID automation experiments",
+          "Suitable for authorized cybersecurity testing",
+          "Quality checked before dispatch"
         ],
         specs: {
+          "Product": "ROOTKEY",
+          "Manufacturer": "RootCircuits",
+          "Microcontroller": "ATtiny85",
+          "Development Board": "Digispark",
+          "Interface": "USB",
+          "Device Function": "USB HID keyboard emulation (with compatible firmware)",
+          "Programming Platform": "Arduino IDE and compatible ATtiny85 toolchain",
+          "Payload Collection": "20 educational examples",
+          "Firmware": "Customizable"
+        },
+        protocols: "USB HID keyboard emulation (with compatible firmware)",
+        compat: "Designed for compatible USB host devices. USB HID functionality depends on the installed firmware, USB implementation, and operating system.",
+        power: "USB-powered",
+        incl: ["1 × ROOTKEY USB HID Device", "Access to 20 educational payload examples", "ROOTKEY setup documentation", "Firmware uploading tutorial", "Payload customization guide", "Troubleshooting documentation"],
+        uses: ["Educational USB HID automation", "Microcontroller programming", "Authorized cybersecurity laboratory experiments", "Keyboard automation learning"],
+        fw: "Customizable; compatible firmware and payload examples are provided for educational use.",
+        highlights: [
+          { title: "QUALITY CHECKED", description: "Each ROOTKEY device is inspected before dispatch." },
+          { title: "20 PAYLOAD EXAMPLES", description: "Explore a curated collection of educational USB HID automation examples." },
+          { title: "DIGITAL DOCUMENTATION", description: "Get access to setup instructions, firmware uploading guidance, and troubleshooting resources after purchase." }
+        ],
+        digitalLibrary: true,
+        safety: "ROOTKEY is intended for educational experiments, productivity automation, and authorized cybersecurity testing. Users must only operate the device on computers and systems they own or have explicit permission to test.",
+        warranty: "Warranty details to be confirmed",
+        ship: "Shipping details to be confirmed."
+      },
+      {
+        id: "blackscout",
+        name: "BLACKSCOUT",
+        image: "hackhelld.png",
+        gallery: ["hackhelld.png"],
+        imageAlt: "BLACKSCOUT handheld wireless research device, front view",
+        cat: "2.4 GHz Wireless Research",
+        productCode: "HARDWARE / 002",
+        price: null,
+        stock: null,
+        isNew: true,
+        feat: true,
+        short: "A compact ESP8266 D1 Mini handheld for learning 2.4 GHz Wi-Fi concepts in a receive-only educational configuration.",
+        key: "ESP8266 D1 Mini · OLED · 6 Buttons · Receive-only",
+        detailSubtitle: "2.4 GHz Wireless Research Device<br>(ESP8266 D1 Mini)",
+        tagline: "Explore the Invisible. Understand the Wireless.",
+        detailDescription: [
+          "Meet BLACKSCOUT, a compact handheld wireless research and educational device developed by RootCircuits.",
+          "Powered by the ESP8266 D1 Mini, BLACKSCOUT provides an interactive environment for exploring 2.4 GHz wireless networking and understanding Wi-Fi security fundamentals.",
+          "Designed for cybersecurity enthusiasts, wireless networking learners, developers, and hardware researchers, BLACKSCOUT combines an integrated OLED display, six physical buttons, and an RGB LED indicator into a compact handheld platform.",
+          "With support for custom firmware and open-source hardware experimentation, BLACKSCOUT offers a practical way to learn about ESP8266 development, wireless communication, and network security concepts.",
+          "Its listed wireless learning configuration is receive-only. No deauthentication or wireless disruption functionality is included in this product listing."
+        ],
+        features: [
+          "ESP8266 D1 Mini microcontroller",
+          "2.4 GHz Wi-Fi connectivity",
+          "Integrated OLED display",
+          "Six physical control buttons",
+          "RGB LED status indicator",
+          "Receive-only wireless learning configuration",
+          "Open-source hardware and firmware project",
+          "Custom firmware support",
+          "USB-powered programming and development",
+          "Compact handheld design",
+          "Suitable for wireless networking education",
+          "Designed for authorized cybersecurity learning"
+        ],
+        specs: {
+          "Product": "BLACKSCOUT",
+          "Manufacturer": "RootCircuits",
           "Microcontroller": "ESP8266 (D1 Mini)",
           "Display": "Integrated OLED",
           "Controls": "6 physical buttons",
           "Indicators": "RGB LED",
-          "Connectivity": "Wi-Fi 2.4 GHz; receive-only learning configuration",
+          "Connectivity": "Wi-Fi 2.4 GHz",
+          "Wireless Configuration": "Receive-only educational configuration",
           "Platform": "Open-source hardware and firmware project",
-          "Wireless Operation": "Educational use only; no deauthentication or disruption functions are included in this listing"
+          "Operating Environment": "ESP8266-compatible development tools",
+          "Power": "USB-powered for programming and development",
+          "Firmware": "Custom firmware support"
         },
         protocols: "Wi-Fi 2.4 GHz (receive-only educational use)",
-        compat: "ESP8266-compatible development tools; requirements depend on firmware",
+        compat: "BLACKSCOUT is designed for ESP8266-compatible development environments and supported firmware configurations. Wireless functionality depends on the installed firmware and hardware configuration. The listed product configuration is intended for receive-only wireless learning. No deauthentication or wireless disruption functions are included in this listing.",
         power: "USB-powered for programming and development",
-        incl: ["HackHeld Vega II handheld"],
+        incl: ["1 × BLACKSCOUT handheld device", "Integrated OLED display", "Six physical control buttons", "RGB LED indicator", "USB programming and power interface", "Basic device documentation"],
         uses: ["Wireless networking education", "ESP8266 development and experimentation", "Learning Wi-Fi security concepts in a receive-only setup", "Hardware and firmware exploration"],
-        fw: "Custom firmware support; features depend on the installed firmware and hardware configuration",
-        warranty: "6 months repair/replacement warranty against manufacturing defects",
-        ship: "Ships across India via Express Courier (2-4 business days)."
+        fw: "Custom firmware support; features depend on installed firmware and hardware configuration.",
+        highlights: [
+          { title: "OLED DISPLAY", description: "Integrated display for visual feedback and supported firmware interfaces." },
+          { title: "SIX PHYSICAL BUTTONS", description: "Dedicated physical controls for navigating supported device functions." },
+          { title: "WIRELESS RESEARCH", description: "Explore 2.4 GHz Wi-Fi concepts in a receive-only educational configuration." }
+        ],
+        safety: "BLACKSCOUT is designed for educational wireless research, ESP8266 development, and authorized cybersecurity learning. The listed wireless configuration is receive-only; no deauthentication or wireless disruption functionality is included. Users must respect network privacy and applicable laws and only perform testing on systems and networks they are authorized to examine.",
+        warranty: "6-month repair/replacement warranty against manufacturing defects, subject to RootCircuits warranty terms.",
+        ship: "Ships across India through Express Courier. Estimated delivery: 2–4 business days, subject to courier coverage and availability."
       },
       {
-        id: "rc-uart-bridge",
-        name: "RC Multi-Voltage UART Bridge",
-        cat: "Hardware Security",
-        price: 1299,
+        id: "rc-usb-hid-device",
+        name: "RC Programmable USB HID Device",
+        cat: "USB / Human Interface",
+        price: 1499,
         stock: true,
         isNew: false,
         feat: true,
-        short: "Multi-voltage logic USB-UART adapter for debug console access, baud rate sniffing, and memory dumps.",
-        key: "Selectable 1.8V / 2.5V / 3.3V / 5V Logic Levels",
+        short: "A compact RP2040 USB HID development board for custom keyboards, pointing devices, media controls, accessibility tools, and hardware prototypes.",
+        key: "RP2040 · USB-C · Keyboard, Mouse & Consumer Control",
         features: [
-          "Hardware DIP switch selectable voltage rail (1.8V to 5.0V)",
-          "Independent TX/RX activity LEDs for signal verification",
-          "ESD protected IO pins for low-voltage target safety",
-          "High baud-rate stability up to 3 Mbps"
+          "Native USB support for programmable keyboard, mouse, media, and custom HID reports",
+          "RP2040 dual-core platform with MicroPython, CircuitPython, and UF2 firmware support",
+          "USB-C connector for programming and a clean, reversible host connection",
+          "Exposed GPIO headers, onboard status LEDs, boot and reset controls"
         ],
         specs: {
-          "Bridge Controller": "FTDI FT232RNL / Silicon Labs CP2102N",
-          "Supported Logic": "1.8V, 2.5V, 3.3V, 5.0V switchable",
-          "Maximum Baud Rate": "Up to 3,000,000 baud",
-          "Pin Header": "6-Pin 0.1\" pitch (TX, RX, VCC, GND, RTS, CTS)",
-          "Protection": "Self-resetting PTC fuse (500mA) on VCC rail"
+          "Microcontroller": "RP2040 dual-core ARM Cortex-M0+",
+          "Clock Speed": "Up to 133 MHz",
+          "Memory": "264 KB SRAM; 2 MB onboard flash",
+          "Host Interface": "USB-C with native USB 2.0 Full-Speed HID support",
+          "HID Classes": "Keyboard, Mouse, Consumer Control, and custom vendor reports",
+          "Logic Level": "3.3V",
+          "I/O": "Exposed GPIO header with ADC and PWM-capable pins",
+          "Controls": "Boot and reset buttons",
+          "Indicators": "RGB LED and onboard status LED"
         },
-        protocols: "UART, Serial Console, RS232 TTL",
-        compat: "Windows, macOS, Linux, Android (via OTG)",
-        power: "USB Bus Powered",
-        incl: ["RC UART Bridge Adapter", "10-color Female-to-Female Jumper Wires", "Storage Case"],
-        uses: ["Router & Modem firmware console access", "IoT device UART pinout discovery", "Embedded shell access"],
-        fw: "No firmware required (Plug & Play driver)",
-        warranty: "6 months replacement warranty",
-        ship: "Ships across India."
+        protocols: "USB HID, USB 2.0, UART and GPIO firmware interfaces",
+        compat: "Windows, macOS, Linux, Android; class-compatible HID support varies by host",
+        power: "USB-C 5V powered; 3.3V logic",
+        incl: ["RC Programmable USB HID Device", "USB-C Data Cable", "Quick-Start Card"],
+        uses: ["Custom keyboard and control prototypes", "Accessibility hardware projects", "Media-control and macro devices", "USB HID firmware and embedded development"],
+        fw: "MicroPython, CircuitPython, and UF2 firmware support",
+        warranty: "6 months repair/replacement warranty against manufacturing defects",
+        ship: "Ships across India via Express Courier (2-4 business days)."
       },
       {
         id: "rc-rfid-lab",
@@ -3230,7 +3682,7 @@
       }
     ];
 
-    const CATS = ["Wi-Fi Security", "Hardware Security", "NFC / RFID", "IoT Security", "RF Research"];
+    const CATS = ["USB HID Automation", "2.4 GHz Wireless Research", "Wi-Fi Security", "Hardware Security", "NFC / RFID", "IoT Security", "RF Research"];
 
     const FLASH_DEVICES = [
       {
@@ -3304,6 +3756,7 @@
 
     const COOKIE_CONSENT_KEY = "rc_cookie_consent";
     const COOKIE_CONSENT_VERSION = 1;
+    const COOKIE_CONSENT_VALIDITY_MS = 180 * 24 * 60 * 60 * 1000;
 
     function readCookieConsent() {
       let serialized;
@@ -3325,6 +3778,13 @@
       if (!saved || saved.version !== COOKIE_CONSENT_VERSION || saved.essential !== true ||
           typeof saved.analytics !== "boolean" || typeof saved.marketing !== "boolean") {
         console.warn("Saved cookie preferences have an unsupported format and will be requested again.");
+        return null;
+      }
+      const savedAt = typeof saved.updatedAt === "string" ? Date.parse(saved.updatedAt) : NaN;
+      const now = Date.now();
+      if (!Number.isFinite(savedAt) || new Date(savedAt).toISOString() !== saved.updatedAt ||
+          savedAt > now || now - savedAt > COOKIE_CONSENT_VALIDITY_MS) {
+        console.warn("Saved cookie preferences are expired or have an invalid timestamp; consent will be requested again.");
         return null;
       }
       return saved;
@@ -3350,6 +3810,9 @@
       analyticsToggle.checked = !!(savedConsent && savedConsent.analytics);
       marketingToggle.checked = !!(savedConsent && savedConsent.marketing);
       banner.hidden = !!savedConsent;
+      window.dispatchEvent(new CustomEvent("rc:cookie-consent-change", {
+        detail: { analytics: !!(savedConsent && savedConsent.analytics) }
+      }));
 
       const openPreferences = () => {
         previousFocus = document.activeElement;
@@ -3392,6 +3855,9 @@
         savedConsent = consent;
         analyticsToggle.checked = consent.analytics;
         marketingToggle.checked = consent.marketing;
+        window.dispatchEvent(new CustomEvent("rc:cookie-consent-change", {
+          detail: { analytics: consent.analytics }
+        }));
         banner.hidden = true;
         closePreferences();
         bannerStatus.textContent = "";
@@ -3435,8 +3901,90 @@
       });
     }
 
+    function changeDetailQty(delta) {
+      const output = document.getElementById("detailQty");
+      if (!output) return;
+      const next = Math.min(99, Math.max(1, Number(output.value || output.textContent) + delta));
+      output.textContent = String(next);
+      output.value = String(next);
+    }
+
+    function getDetailQty() {
+      const output = document.getElementById("detailQty");
+      return Math.min(99, Math.max(1, Number(output ? output.value || output.textContent : 1)));
+    }
+
+    function getRootkeyEnclosureColor() {
+      const selected = document.querySelector(".rootkey-color-option.selected");
+      return selected ? selected.dataset.color : "Black";
+    }
+
+    function toggleRootkeyCustomize() {
+      const panel = document.getElementById("rootkeyCustomizePanel");
+      const button = document.getElementById("rootkeyCustomizeButton");
+      if (!panel) return;
+      const open = panel.classList.toggle("open");
+      if (button) {
+        button.setAttribute("aria-expanded", String(open));
+        button.textContent = open ? "Close Enclosure Options" : "Customize Enclosure";
+      }
+    }
+
+    function selectRootkeyColor(button) {
+      document.querySelectorAll(".rootkey-color-option").forEach(option => option.classList.remove("selected"));
+      button.classList.add("selected");
+      button.setAttribute("aria-pressed", "true");
+      document.querySelectorAll(".rootkey-color-option").forEach(option => {
+        if (option !== button) option.setAttribute("aria-pressed", "false");
+      });
+    }
+
+    function addSelectedToCart(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product || product.price == null) return;
+      const qty = getDetailQty();
+      const variant = productId === "rootkey" ? getRootkeyEnclosureColor() : "";
+      const name = variant ? product.name + " - " + variant + " Enclosure" : product.name;
+      const existing = CART.find(i => i.id === productId && (i.variant || "") === variant);
+      if (existing) existing.qty = Math.min(existing.qty + qty, 99);
+      else CART.push({ id: product.id, name, variant, price: product.price, qty });
+      saveCart();
+      showToast(name + " added to cart");
+      openCartDrawer();
+    }
+
+    function buySelectedViaWhatsApp(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+      const qty = getDetailQty();
+      const variant = productId === "rootkey" ? getRootkeyEnclosureColor() : "";
+      let text = "Hello " + CONFIG.brand + "!\n\nI would like to inquire about:\n\n";
+      text += "Product: " + product.name + "\n";
+      if (variant) text += "Enclosure Color: " + variant + "\n";
+      text += "Quantity: " + qty + "\n";
+      if (product.price != null) text += "Configured Price: " + inr(product.price) + "\n";
+      text += "\nPlease share availability, final price, and payment details.";
+      window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+    }
+
     function loadCart() {
-      try { const s = localStorage.getItem("rc_cart"); if (s) CART = JSON.parse(s); } catch (e) {}
+      // Saved cart data is untrusted: rebuild every line from the product catalog.
+      try {
+        const saved = JSON.parse(localStorage.getItem("rc_cart") || "[]");
+        CART = [];
+        (Array.isArray(saved) ? saved : []).forEach(entry => {
+          const product = entry && PRODUCTS.find(p => p.id === entry.id);
+          const qty = entry ? Math.floor(Number(entry.qty)) : 0;
+          if (!product || !Number.isFinite(qty) || qty < 1) return;
+          const variant = product.id === "rootkey"
+            ? (["White", "Black", "Black & White"].includes(entry.variant) ? entry.variant : "Black")
+            : "";
+          const name = variant ? product.name + " - " + variant + " Enclosure" : product.name;
+          const line = CART.find(i => i.id === product.id && (i.variant || "") === variant);
+          if (line) { line.qty = Math.min(line.qty + qty, 99); }
+          else { CART.push({ id: product.id, name, variant, price: product.price, qty: Math.min(qty, 99) }); }
+        });
+      } catch (e) { CART = []; }
       updateCartUI();
     }
 
@@ -3448,8 +3996,10 @@
     function addToCart(productId) {
       const product = PRODUCTS.find(p => p.id === productId);
       if (!product) return;
-      const existing = CART.find(i => i.id === productId);
-      if (existing) { existing.qty += 1; } else { CART.push({ id: product.id, name: product.name, price: product.price, qty: 1 }); }
+      const variant = productId === "rootkey" ? "Black" : "";
+      const name = variant ? product.name + " - " + variant + " Enclosure" : product.name;
+      const existing = CART.find(i => i.id === productId && (i.variant || "") === variant);
+      if (existing) { existing.qty = Math.min(existing.qty + 1, 99); } else { CART.push({ id: product.id, name, variant, price: product.price, qty: 1 }); }
       saveCart();
       const badge = document.getElementById("cartBadge");
       if (badge) {
@@ -3461,11 +4011,12 @@
       openCartDrawer();
     }
 
-    function updateQty(productId, delta) {
-      const item = CART.find(i => i.id === productId);
+    function updateQty(productId, variant, delta) {
+      const normalizedVariant = variant ? decodeURIComponent(variant) : "";
+      const item = CART.find(i => i.id === productId && (i.variant || "") === normalizedVariant);
       if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) CART = CART.filter(i => i.id !== productId);
+      item.qty = Math.min(item.qty + delta, 99);
+      if (item.qty <= 0) CART = CART.filter(i => !(i.id === productId && (i.variant || "") === normalizedVariant));
       saveCart();
     }
 
@@ -3489,7 +4040,8 @@
       let totalPrice = 0;
       list.innerHTML = CART.map(item => {
         totalPrice += item.price * item.qty;
-        return '<div class="cart-item"><div class="cart-item-info"><div class="cart-item-title">' + item.name + '</div><div class="cart-item-price">\u20B9' + (item.price * item.qty).toLocaleString("en-IN") + '</div></div><div class="qty-controls"><button type="button" class="qty-btn" onclick="updateQty(\'' + item.id + '\',-1)" aria-label="Decrease">\u2212</button><span class="qty-val">' + item.qty + '</span><button type="button" class="qty-btn" onclick="updateQty(\'' + item.id + '\',1)" aria-label="Increase">+</button></div></div>';
+        const variant = encodeURIComponent(item.variant || "");
+        return '<div class="cart-item"><div class="cart-item-info"><div class="cart-item-title">' + item.name + '</div><div class="cart-item-price">\u20B9' + (item.price * item.qty).toLocaleString("en-IN") + '</div></div><div class="qty-controls"><button type="button" class="qty-btn" onclick="updateQty(\'' + item.id + '\',\'' + variant + '\',-1)" aria-label="Decrease">\u2212</button><span class="qty-val">' + item.qty + '</span><button type="button" class="qty-btn" onclick="updateQty(\'' + item.id + '\',\'' + variant + '\',1)" aria-label="Increase">+</button></div></div>';
       }).join("");
 
       totalVal.textContent = "\u20B9" + totalPrice.toLocaleString("en-IN");
@@ -3519,7 +4071,7 @@
     }
 
     const $ = (s, e = document) => e.querySelector(s);
-    const inr = n => "\u20B9" + n.toLocaleString("en-IN");
+    const inr = n => n == null ? "Price on Request" : "\u20B9" + n.toLocaleString("en-IN");
     const waSingle = p => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent("Hello " + CONFIG.brand + "!\n\nInquiry for:\nProduct: " + p.name + "\nPrice: " + inr(p.price) + "\n\nPlease share availability and payment details.");
 
     /* Hardware Technical Illustrations (clearly identified as illustrations when photo is absent) */
@@ -3549,16 +4101,18 @@
       `${body}</svg>`;
 
     const ART = {
-      "rc-uart-bridge": pcbBoard(
-        "RC-UART-REV2",
-        `<path d="M68 92H128M68 108H128M188 92H224V136M188 108H240V136" fill="none" stroke="#30323c" stroke-width="1.4"/>` +
-        `<rect x="28" y="76" width="34" height="48" rx="4" fill="#1e1f26" stroke="#454854" stroke-width="1"/>` +
-        pcbIc(128, 72, 60, 56, "FT232RNL") +
-        `<rect x="78" y="54" width="32" height="22" rx="2" fill="#a00018"/>` +
-        `<rect x="83" y="59" width="6" height="12" fill="#f4f2f2"/>` +
-        `<rect x="93" y="59" width="6" height="12" fill="#050505"/>` +
-        `<circle cx="206" cy="68" r="2.5" fill="#34c77b"/><circle cx="218" cy="68" r="2.5" fill="#f21b35"/>` +
-        pcbHeader(168, 150, 6)
+      "rc-usb-hid-device": pcbBoard(
+        "RC-HID-RP2040",
+        `<rect x="58" y="82" width="42" height="36" rx="7" fill="#1e1f26" stroke="#454854" stroke-width="1"/>` +
+        `<rect x="62" y="91" width="34" height="18" rx="3" fill="#08080a" stroke="#a4a4aa" stroke-width="1"/>` +
+        `<path d="M100 100H128M188 92H232M188 108H244" fill="none" stroke="#30323c" stroke-width="1.4"/>` +
+        pcbIc(128, 72, 60, 56, "RP2040") +
+        `<rect x="198" y="58" width="38" height="18" rx="3" fill="#141418" stroke="#d4aa5a" stroke-width="1"/>` +
+        `<circle cx="207" cy="67" r="3" fill="#34c77b"/><circle cx="219" cy="67" r="3" fill="#d4aa5a"/>` +
+        `<circle cx="226" cy="67" r="3" fill="#f21b35"/>` +
+        pcbHeader(168, 150, 8) +
+        `<circle cx="78" cy="146" r="5" fill="#141418" stroke="#454854" stroke-width="1"/>` +
+        `<circle cx="98" cy="146" r="5" fill="#141418" stroke="#454854" stroke-width="1"/>`
       ),
       "rc-rfid-lab": pcbBoard(
         "RC-HF-13.56",
@@ -3588,11 +4142,13 @@
       )
     };
 
+    const productAvailability = p => p.stock === true ? "In Stock" : p.stock === false ? "Pre-Order" : "Availability to be confirmed";
+
     const card = p =>
       '<article class="card rv">' +
       '<a class="shot" href="#/p/' + p.id + '" aria-label="' + p.name + '">' +
       (p.image
-        ? '<img src="' + p.image + '" alt="' + p.name + '">'
+        ? '<img src="' + p.image + '" alt="' + (p.imageAlt || p.name) + '">'
         : (ART[p.id] || pcbBoard('RC-HW', pcbIc(120, 74, 80, 52, 'RC'))) + '<span class="illu-badge">Technical Illustration</span>') +
       '</a>' +
       '<div class="cb">' +
@@ -3601,12 +4157,14 @@
       '<p>' + p.short + '</p>' +
       '<p class="kline">' + p.key + '</p>' +
       '<div class="card-meta-row">' +
-      '<span class="price">' + inr(p.price) + '</span>' +
-      '<span class="status-badge ' + (p.stock ? 'ok' : 'no') + '"><span class="status-dot"></span>' + (p.stock ? 'In Stock' : 'Pre-Order') + '</span>' +
+      '<span class="price">' + (p.price == null ? "Price to be confirmed" : inr(p.price)) + '</span>' +
+      '<span class="status-badge ' + (p.stock === true ? 'ok' : 'no') + '"><span class="status-dot"></span>' + productAvailability(p) + '</span>' +
       '</div>' +
       '<div class="acts">' +
       '<a class="btn s" href="#/p/' + p.id + '">Details</a>' +
-      '<button type="button" class="btn p s" onclick="addToCart(\'' + p.id + '\')">Add to Order</button>' +
+      (p.price == null
+        ? '<a class="btn p s" href="' + waSingle(p) + '" target="_blank" rel="noopener noreferrer">Inquiry</a>'
+        : '<button type="button" class="btn p s" onclick="addToCart(\'' + p.id + '\')">Add to Order</button>') +
       '</div></div></article>';
 
     const flow = '<div class="steps"><div><b>Select Hardware</b><small>Browse tools built for lab and security research.</small></div><div><b>Check Specifications</b><small>Review pinouts, protocols, logic levels, and drivers.</small></div><div><b>Add to Cart</b><small>Build your itemized kit, then initiate a WhatsApp order.</small></div><div><b>Confirm &amp; Pay</b><small>Receive order confirmation and a secure payment link.</small></div><div><b>Dispatch &amp; Track</b><small>Hardware shipped via express courier with tracking.</small></div></div>';
@@ -3623,10 +4181,84 @@
       p: id => {
         const p = PRODUCTS.find(x => x.id === id);
         if (!p) return pages.nf();
+        if (p.id === "rootkey" || p.id === "blackscout") {
+          const gallery = p.gallery.map((image, index) =>
+            '<button type="button" class="rootkey-thumbnail" data-product-image="' + image + '" aria-label="View ' + p.name + ' image ' + (index + 1) + '"><img src="' + image + '" alt="' + (p.imageAlt || p.name) + '"></button>'
+          ).join("");
+          const features = p.features.map(feature => "<li>" + feature + "</li>").join("");
+          const included = p.incl.map(item => '<div class="rootkey-included-card"><b>' + item + '</b></div>').join("");
+          const baseSpecs = Object.entries(p.specs).filter(([key]) => key.toLowerCase() !== "firmware");
+          const specKeys = baseSpecs.map(([key]) => key.toLowerCase());
+          const extraSpecs = (p.id === "blackscout"
+            ? [
+                ["Protocols", p.protocols],
+                ["Compatibility", p.compat],
+                ["Power", p.power],
+                ["Included", p.incl.join(", ")],
+                ["Use cases", p.uses.join(", ")]
+              ]
+            : []).concat([["Firmware", p.fw]])
+            .filter(([key]) => !specKeys.includes(key.toLowerCase()));
+          const specs = baseSpecs.concat(extraSpecs).map(([key, value]) => "<tr><th>" + key + "</th><td>" + value + "</td></tr>").join("");
+          const descriptions = p.detailDescription.map(paragraph => "<p>" + paragraph + "</p>").join("");
+          const highlights = p.highlights.map(item =>
+            '<div class="rootkey-highlight-card rv"><b>' + item.title + '</b><p>' + item.description + '</p></div>'
+          ).join("");
+          const customize = p.id === "rootkey"
+            ? '<button type="button" id="rootkeyCustomizeButton" class="btn rootkey-customize-toggle" onclick="toggleRootkeyCustomize()" aria-expanded="false" aria-controls="rootkeyCustomizePanel">Customize Enclosure</button>' +
+              '<div id="rootkeyCustomizePanel" class="rootkey-customize-panel">' +
+                '<span class="rootkey-customize-label">Choose 3D enclosure color</span>' +
+                '<div class="rootkey-color-options" role="group" aria-label="3D enclosure color">' +
+                  '<button type="button" class="rootkey-color-option" data-color="White" aria-pressed="false" onclick="selectRootkeyColor(this)"><span class="rootkey-color-swatch white"></span><span>White</span></button>' +
+                  '<button type="button" class="rootkey-color-option selected" data-color="Black" aria-pressed="true" onclick="selectRootkeyColor(this)"><span class="rootkey-color-swatch black"></span><span>Black</span></button>' +
+                  '<button type="button" class="rootkey-color-option" data-color="Black &amp; White" aria-pressed="false" onclick="selectRootkeyColor(this)"><span class="rootkey-color-swatch dual"></span><span>Black &amp; White</span></button>' +
+                '</div>' +
+              '</div>'
+            : "";
+          const purchaseButtons = p.price == null
+            ? '<button type="button" class="btn p" onclick="buySelectedViaWhatsApp(\'' + p.id + '\')">Inquire via WhatsApp</button>'
+            : '<button type="button" class="btn p" onclick="addSelectedToCart(\'' + p.id + '\')">Add to Order Cart</button><button type="button" class="btn" onclick="buySelectedViaWhatsApp(\'' + p.id + '\')">Buy Now</button>';
+          const digitalLibrary = p.digitalLibrary
+            ? '<section style="margin-top:52px;padding:0"><div class="eyebrow">Digital access</div><h2>YOUR ROOTKEY DIGITAL LIBRARY</h2><p class="rootkey-description">Every ROOTKEY purchase includes access to a dedicated digital resource library containing 20 educational payload examples and device documentation. After purchasing ROOTKEY, customers can receive access through their registered email address.</p><div class="rootkey-library-grid">' +
+                '<div class="rootkey-library-card rv"><b>20 Educational Examples</b><p>Organized payload categories for responsible learning and experimentation.</p></div>' +
+                '<div class="rootkey-library-card rv"><b>Setup &amp; Firmware</b><p>Setup instructions and firmware uploading guidance.</p></div>' +
+                '<div class="rootkey-library-card rv"><b>Troubleshooting</b><p>Documentation and support guidance for common setup questions.</p></div>' +
+              '</div></section>'
+            : "";
+          return '<section><div class="wrap">' +
+            '<a class="muted" href="#/store" style="font-size:0.875rem">\u2190 Back to store</a>' +
+            '<div class="rootkey-detail-layout" style="margin-top:20px">' +
+              '<div class="rootkey-gallery rv">' +
+                '<div class="rootkey-gallery-main"><img id="' + p.id + 'MainImage" src="' + p.image + '" alt="' + (p.imageAlt || p.name + " by RootCircuits") + '"></div>' +
+                '<div class="rootkey-thumbnails" aria-label="' + p.name + ' image gallery">' + gallery + '</div>' +
+              '</div>' +
+              '<div class="rv">' +
+                '<span class="tag">' + p.cat + '</span>' +
+                (p.productCode ? '<span class="tag" style="margin-left:8px">' + p.productCode + '</span>' : '') +
+                '<h1 class="rootkey-product-title">' + p.name + '</h1>' +
+                '<div class="rootkey-subtitle">' + p.detailSubtitle + '</div>' +
+                '<p class="rootkey-tagline">' + p.tagline + '</p>' +
+                '<div class="rootkey-description">' + descriptions + '</div>' +
+                '<div class="rootkey-purchase">' +
+                  '<div class="rootkey-price-row"><span class="price" style="font-size:1.55rem">' + (p.price == null ? "Price to be confirmed" : inr(p.price)) + '</span><span class="status-badge ' + (p.stock === true ? "ok" : "no") + '"><span class="status-dot"></span>' + productAvailability(p) + '</span></div>' +
+                  '<div class="rootkey-qty-row"><span class="rootkey-availability">Quantity</span><div class="rootkey-qty" aria-label="Quantity selector"><button type="button" onclick="changeDetailQty(-1)" aria-label="Decrease quantity">\u2212</button><output id="detailQty" value="1">1</output><button type="button" onclick="changeDetailQty(1)" aria-label="Increase quantity">+</button></div></div>' +
+                  customize +
+                  '<div class="rootkey-actions">' + purchaseButtons + '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<section style="margin-top:52px;padding:0"><div class="eyebrow">Key Features</div><h2>Built for hands-on learning</h2><ul class="rootkey-feature-list rv">' + features + '</ul></section>' +
+            '<section style="margin-top:52px;padding:0"><div class="eyebrow">At a glance</div><h2>Designed for dependable use</h2><div class="rootkey-highlight-grid">' + highlights + '</div></section>' +
+            '<section style="margin-top:52px;padding:0"><div class="eyebrow">In the box</div><h2>What\'s Included</h2><div class="rootkey-included-grid">' + included + '</div></section>' +
+            '<section style="margin-top:52px;padding:0"><div class="panel rv"><h2>Technical Specifications</h2><table class="specs-table" style="margin-top:16px">' + specs + '<tr><th>Warranty</th><td>' + p.warranty + '</td></tr><tr><th>Shipping</th><td>' + p.ship + '</td></tr></table></div></section>' +
+            digitalLibrary +
+            '<section style="margin-top:52px;padding:0"><div class="rootkey-info-grid"><div class="panel rv"><div class="eyebrow">Compatibility</div><h3>Supported environments</h3><p class="muted">' + p.compat + '</p></div><div class="panel rv"><div class="eyebrow">Safety</div><h3>Authorized use only</h3><p class="muted">' + p.safety + '</p></div></div></section>' +
+          '</div></section>' + respBanner;
+        }
         const sr = Object.entries(p.specs).map(([k, v]) => '<tr><th>' + k + '</th><td>' + v + '</td></tr>').join("");
         const fl = "<ul style='padding-left:20px;line-height:1.8;color:var(--muted-silver)'>" + p.features.map(f => '<li>' + f + '</li>').join("") + "</ul>";
         const media = p.image
-          ? '<div class="product-detail-mark product-detail-image"><img src="' + p.image + '" alt="' + p.name + '"></div>'
+          ? '<div class="product-detail-mark product-detail-image"><img src="' + p.image + '" alt="' + (p.imageAlt || p.name) + '"></div>'
           : (ART[p.id] ? '<div class="product-detail-mark product-detail-svg">' + ART[p.id] + '<span class="illu-badge">Technical Illustration</span></div>' : '<div class="product-detail-mark"><span>' + p.cat + '</span><strong>' + p.name + '</strong></div>');
         const related = PRODUCTS.filter(x => x.id !== p.id).slice(0, 2);
         return '<section><div class="wrap"><a class="muted" href="#/store" style="font-size:0.875rem">\u2190 Back to store</a><div class="two" style="margin-top:20px">' + media + '<div><span class="tag">' + p.cat + '</span><h1 style="font-size:2.1rem;margin-top:12px">' + p.name + '</h1><div style="display:flex;gap:12px;align-items:center;margin:12px 0 16px;flex-wrap:wrap"><span class="price" style="font-size:1.75rem">' + inr(p.price) + '</span><span class="status-badge ' + (p.stock ? "ok" : "no") + '"><span class="status-dot"></span>' + (p.stock ? "In Stock" : "Pre-order / On Request") + '</span></div><p class="muted" style="font-size:1rem;line-height:1.65">' + p.short + '</p><div style="margin:16px 0">' + fl + '</div><div class="row"><button type="button" class="btn p" onclick="addToCart(\'' + p.id + '\')">Add to Order Cart</button><a class="btn" href="' + waSingle(p) + '" target="_blank" rel="noopener noreferrer">WhatsApp Inquiry</a></div></div></div><div class="panel rv" style="margin-top:32px"><h3>Technical Specifications</h3><table class="specs-table" style="margin-top:16px">' + sr + '<tr><th>Protocols</th><td>' + p.protocols + '</td></tr><tr><th>OS Compatibility</th><td>' + p.compat + '</td></tr><tr><th>Power</th><td>' + p.power + '</td></tr><tr><th>Included</th><td>' + p.incl.join(", ") + '</td></tr><tr><th>Research Uses</th><td>' + p.uses.join(", ") + '</td></tr><tr><th>Firmware</th><td>' + p.fw + '</td></tr><tr><th>Warranty</th><td>' + p.warranty + '</td></tr><tr><th>Shipping</th><td>' + p.ship + '</td></tr></table></div><div class="rv" style="margin-top:48px"><div class="eyebrow">Related Hardware</div><h2>More from RootCircuits</h2><div class="grid">' + related.map(card).join("") + '</div></div></div></section>' + respBanner;
@@ -3771,7 +4403,7 @@
           </div>
         </section>`,
 
-      privacy: () => '<section><div class="wrap" style="max-width:760px"><div class="eyebrow">Legal</div><h1>Privacy Policy</h1><div class="panel"><p>RootCircuits collects minimal personal information strictly required to process hardware orders and provide customer support. We do not sell or share customer data with third-party advertisers.</p><p>Your cookie choices are stored in this browser&apos;s local storage under <code>rc_cookie_consent</code> so they persist between visits. The order cart is stored locally as <code>rc_cart</code>. This site currently has no analytics or marketing integrations; optional categories do not load scripts or set optional tracking cookies.</p></div></div></section>',
+      privacy: () => '<section><div class="wrap" style="max-width:760px"><div class="eyebrow">Legal</div><h1>Privacy Policy</h1><div class="panel"><p>Your cookie choices are stored in this browser&apos;s local storage under <code>rc_cookie_consent</code> so they persist between visits. The order cart is stored locally as <code>rc_cart</code>. Firebase Analytics is initialized only after you explicitly accept the Analytics category in Cookie Settings.</p></div></div></section>',
       terms: () => '<section><div class="wrap" style="max-width:760px"><div class="eyebrow">Legal</div><h1>Terms &amp; Conditions</h1><div class="panel"><p>By purchasing RootCircuits hardware, you agree to use our tools exclusively for authorized research, lab testing, and educational purposes. Customers are solely responsible for compliance with local laws and regulations.</p></div></div></section>',
       shipping: () => '<section><div class="wrap" style="max-width:760px"><div class="eyebrow">Legal</div><h1>Shipping Policy</h1><div class="panel"><p>Orders are processed and dispatched within 24 to 48 hours of payment confirmation. Shipping across India takes 2 to 4 business days via express courier. Tracking details are provided upon dispatch via WhatsApp.</p></div></div></section>',
       returns: () => '<section><div class="wrap" style="max-width:760px"><div class="eyebrow">Legal</div><h1>Return &amp; Refund Policy</h1><div class="panel"><p>Defective hardware items reported within 7 days of delivery are eligible for free replacement. Contact support via WhatsApp or email with your order ID and issue description.</p></div></div></section>',
@@ -3918,7 +4550,7 @@
       const cartBtn = $("#cartBtn"); if (cartBtn) cartBtn.onclick = openCartDrawer;
       const cc = $("#closeCartBtn"); if (cc) cc.onclick = closeCartDrawer;
       const ov = $("#drawerOverlay"); if (ov) ov.onclick = e => { if (e.target.id === "drawerOverlay") closeCartDrawer(); };
-      const cb = $("#checkoutWaBtn"); if (cb) cb.onclick = () => { const url = getCartWaUrl(); if (url !== "#") window.open(url, "_blank"); };
+      const cb = $("#checkoutWaBtn"); if (cb) cb.onclick = () => { const url = getCartWaUrl(); if (url !== "#") window.open(url, "_blank", "noopener,noreferrer"); };
     }
 
     function closeMobileDrawer() {
@@ -4063,12 +4695,21 @@
     }
 
     function after(path, qs) {
+      if (path === "/p/rootkey" || path === "/p/blackscout") {
+        const productId = path.slice(3);
+        const mainImage = document.getElementById(productId + "MainImage");
+        document.querySelectorAll("[data-product-image]").forEach(thumbnail => {
+          thumbnail.addEventListener("click", () => {
+            if (mainImage) mainImage.setAttribute("src", thumbnail.dataset.productImage);
+          });
+        });
+      }
       if (path === "/" || path === "/home") {
       const cue = document.querySelector(".hero-scroll-cue");
       if (cue) {
         cue.addEventListener("click", function () {
           const target = document.querySelector("#app > section");
-          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (target) target.scrollIntoView({ behavior: "auto", block: "start" });
         });
       }
     }
@@ -4089,8 +4730,8 @@
             return matchCat && (!st || ss.includes(st));
           });
           const sm = so ? so.value : "f";
-          if (sm === "l") filtered.sort((x, y) => x.price - y.price);
-          if (sm === "h") filtered.sort((x, y) => y.price - x.price);
+          if (sm === "l") filtered.sort((x, y) => (x.price == null ? Infinity : x.price) - (y.price == null ? Infinity : y.price));
+          if (sm === "h") filtered.sort((x, y) => (y.price == null ? -Infinity : y.price) - (x.price == null ? -Infinity : x.price));
           if (sm === "n") filtered.sort((x, y) => (y.isNew ? 1 : 0) - (x.isNew ? 1 : 0));
           const pg = $("#pg");
           const count = $("#storeCount");
@@ -4260,13 +4901,26 @@
 
     function reveal() {
       if (revealObserver) { revealObserver.disconnect(); revealObserver = null; }
-      const targets = Array.from(document.querySelectorAll(".rv:not(.in)"));
+      const app = $("#app");
+      if (app) {
+        app.querySelectorAll("section, .wrap > h1, .wrap > h2, .wrap > p").forEach(el => {
+          el.classList.add("rv");
+        });
+        app.querySelectorAll("img").forEach(el => {
+          el.classList.add("rv", "rv-image");
+        });
+        app.querySelectorAll(".btn").forEach(el => {
+          el.classList.add("rv", "rv-button");
+        });
+      }
+
+      const targets = Array.from(document.querySelectorAll("#app .rv:not(.in)"));
       if (!targets.length) return;
 
       targets.forEach((el, idx) => {
         const parent = el.parentElement;
         const siblingIndex = parent ? Array.from(parent.children).indexOf(el) : idx;
-        const delay = (siblingIndex >= 0 ? Math.min(siblingIndex, 6) : 0) * 55;
+        const delay = (siblingIndex >= 0 ? Math.min(siblingIndex, 5) : 0) * 35;
         el.style.setProperty("--rv-delay", delay + "ms");
       });
 
@@ -4296,14 +4950,68 @@
       return false;
     }
 
+    function setProductSeo(product) {
+      const defaultTitle = "RootCircuits \u2014 Hardware Built for Security Research";
+      const defaultDescription = "Professional hardware tools for cybersecurity researchers, penetration testers, embedded developers, and hardware security enthusiasts.";
+      const productSeo = {
+        rootkey: {
+          title: "ROOTKEY USB HID Device | RootCircuits",
+          description: "Explore ROOTKEY by RootCircuits, a programmable Digispark ATtiny85 USB HID device featuring 20 educational automation examples and digital documentation."
+        },
+        blackscout: {
+          title: "BLACKSCOUT 2.4GHz Wireless Research Device | RootCircuits",
+          description: "Discover BLACKSCOUT by RootCircuits, an ESP8266 D1 Mini handheld wireless research and educational device featuring OLED display, six physical buttons, and receive-only Wi-Fi learning functionality."
+        }
+      };
+      const seo = product && productSeo[product.id];
+      const title = seo ? seo.title : defaultTitle;
+      const description = seo ? seo.description : defaultDescription;
+      document.title = title;
+      let metaDescription = document.querySelector('meta[name="description"]');
+      if (metaDescription) metaDescription.setAttribute("content", description);
+      const ogTitle = document.querySelector('meta[property="og:title"]');
+      const ogDescription = document.querySelector('meta[property="og:description"]');
+      const ogImage = document.querySelector('meta[property="og:image"]');
+      if (ogTitle) ogTitle.setAttribute("content", title);
+      if (ogDescription) ogDescription.setAttribute("content", description);
+      if (ogImage) ogImage.setAttribute("content", product && product.image ? new URL(product.image, window.location.href).href : "");
+      let existingSchema = document.getElementById("rc-product-schema");
+      if (existingSchema) existingSchema.remove();
+      if (!product) return;
+      const schema = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": product.name,
+        "brand": { "@type": "Brand", "name": "RootCircuits" },
+        "category": product.cat,
+        "description": (seo && seo.description) || product.short,
+        "image": product.image ? new URL(product.image, window.location.href).href : undefined,
+      };
+      if (product.price != null) {
+        schema.offers = {
+          "@type": "Offer",
+          "priceCurrency": "INR",
+          "price": product.price,
+          "availability": product.stock === true ? "https://schema.org/InStock" : "https://schema.org/PreOrder",
+          "url": window.location.href
+        };
+      }
+      const script = document.createElement("script");
+      script.type = "application/ld+json";
+      script.id = "rc-product-schema";
+      script.textContent = JSON.stringify(schema);
+      document.head.appendChild(script);
+    }
+
     function route() {
       const hash = location.hash.slice(1) || "/";
       const [path, q] = hash.split("?");
       const seg = path.split("/");
       const key = seg[1] || "home";
       let html;
-      if (key === "p" || key === "b") { html = pages[key] ? pages[key](seg[2]) : pages.nf(); }
-      else { html = (pages[key] || pages.nf)(); }
+      const knownPage = Object.prototype.hasOwnProperty.call(pages, key);
+      if (knownPage && (key === "p" || key === "b")) { html = pages[key](seg[2]); }
+      else { html = (knownPage ? pages[key] : pages.nf)(); }
 
       const app = $("#app");
       if (app) {
@@ -4326,17 +5034,91 @@
       }).join("");
 
       closeMobileDrawer();
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: "instant" });
       after("/" + (seg[1] || ""), new URLSearchParams(q || ""));
       reveal();
       initNavSectionObserver();
 
       const titles = { home: "", store: "Store", flasher: "Web Flasher", blogs: "Blog", about: "About", contact: "Contact", p: "Product", b: "Article" };
-      document.title = (titles[key] ? titles[key] + " \u00b7 " : "") + "RootCircuits \u2014 Hardware Built for Security Research";
+      const routeProduct = key === "p" ? PRODUCTS.find(product => product.id === seg[2]) : null;
+      if (routeProduct) setProductSeo(routeProduct);
+      else {
+        setProductSeo(null);
+        document.title = (titles[key] ? titles[key] + " \u00b7 " : "") + "RootCircuits \u2014 Hardware Built for Security Research";
+      }
     }
 
     window.addEventListener("hashchange", route);
     window.addEventListener("DOMContentLoaded", () => { initChrome(); initCookieConsent(); loadCart(); route(); });
+  </script>
+  <script type="module" src="analytics.js"></script>
+  <script>
+    /* Premium smooth scrolling: progress bar, hero depth and inertia wheel scrolling */
+    (() => {
+      const root = document.documentElement;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+      const SMOOTHNESS = 9; // higher = snappier, lower = floatier
+
+      const bar = document.createElement("div");
+      bar.id = "scrollProgress";
+      bar.setAttribute("aria-hidden", "true");
+      document.body.appendChild(bar);
+
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const y = window.scrollY;
+        const max = Math.max(1, root.scrollHeight - window.innerHeight);
+        bar.style.transform = "scaleX(" + Math.min(1, y / max).toFixed(4) + ")";
+        const hero = document.querySelector(".hero.hx");
+        if (hero) hero.style.setProperty("--hero-p", reduced.matches ? "0" : Math.min(1, y / (window.innerHeight * 0.9)).toFixed(3));
+      };
+      const queueUpdate = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+      window.addEventListener("scroll", queueUpdate, { passive: true });
+      window.addEventListener("resize", queueUpdate, { passive: true });
+      window.addEventListener("hashchange", queueUpdate);
+      update();
+
+      let target = window.scrollY, current = target, last = 0, animating = false, raf = 0;
+      const insideScrollable = el => {
+        for (let n = el; n && n !== document.body && n !== root; n = n.parentElement) {
+          const oy = getComputedStyle(n).overflowY;
+          if ((oy === "auto" || oy === "scroll") && n.scrollHeight > n.clientHeight + 1) return true;
+        }
+        return false;
+      };
+      const step = now => {
+        const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+        last = now;
+        current += (target - current) * (1 - Math.exp(-dt * SMOOTHNESS));
+        if (Math.abs(target - current) < 0.4) current = target;
+        window.scrollTo({ top: current, behavior: "instant" });
+        if (current === target) { animating = false; raf = 0; return; }
+        raf = requestAnimationFrame(step);
+      };
+      // Keyboard, scrollbar drags and anchor jumps take over from the inertia loop.
+      window.addEventListener("scroll", () => {
+        if (Math.abs(window.scrollY - current) > 2) {
+          target = current = window.scrollY;
+          animating = false;
+          if (raf) cancelAnimationFrame(raf);
+          raf = 0;
+        }
+      }, { passive: true });
+      window.addEventListener("wheel", e => {
+        if (e.defaultPrevented || e.ctrlKey || reduced.matches || !finePointer.matches) return;
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        if (document.body.classList.contains("menu-open") || document.body.classList.contains("cookie-preferences-open")) return;
+        if (insideScrollable(e.target)) return;
+        const max = Math.max(0, root.scrollHeight - window.innerHeight);
+        if (!animating) target = current = window.scrollY;
+        const unit = e.deltaMode === 1 ? 36 : (e.deltaMode === 2 ? window.innerHeight : 1);
+        target = Math.max(0, Math.min(max, target + e.deltaY * unit));
+        e.preventDefault();
+        if (!animating) { animating = true; last = performance.now(); raf = requestAnimationFrame(step); }
+      }, { passive: false });
+    })();
   </script>
 </body>
 
