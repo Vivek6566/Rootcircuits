@@ -2386,6 +2386,13 @@
       border-top: 1px solid var(--footer-divider);
     }
 
+    footer .hero-social {
+      justify-content: center;
+      margin: 0;
+      padding-top: 22px;
+      animation: none;
+    }
+
     .footer-benefits {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -3837,6 +3844,39 @@
       footer .copy > div { max-width: 100%; overflow-wrap: anywhere; }
       footer .copy .authorized { font-size: 0.69rem; line-height: 1.6; letter-spacing: 0.075em; }
     }
+
+    .brand-icon {
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      overflow: visible;
+    }
+
+    .brand-icon img {
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .hero-visual::after { display: none; }
+
+    .hero-logo-frame {
+      overflow: visible;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .hero-logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      clip-path: none;
+      filter: none;
+    }
+
+    .footer-logo { object-fit: contain; }
 </style>
 </head>
 
@@ -4768,7 +4808,7 @@
     const respBanner = '<section><div class="wrap"><div class="panel rv"><div class="eyebrow">Responsible Research &amp; Ethics</div><h2>Built for Authorized Security Work</h2><p class="note">RootCircuits products are designed strictly for authorized penetration testing, security research, academic laboratory experiments, and embedded firmware development. Always ensure you have explicit written authorization before conducting research on any target system or network.</p></div></div></section>';
 
     const pages = {
-      home: () => '<div class="wrap hero hx"><div class="hero-layout"><div class="hero-content"><div class="hero-kicker">Hardware for those who think beyond the ordinary.</div><h1 class="hero-headline">Explore the Unseen. <span class="hero-accent">Understand the Unknown.</span></h1><p class="hero-desc">Professional tools for wireless exploration, embedded security research, and understanding the technology that connects our world.</p><div class="row"><a class="btn p" href="#/store">Browse the store</a><a class="btn" href="#/flasher">Open web flasher</a></div><div class="hero-social" aria-label="RootCircuits on social media"><span class="hero-social-label">Follow the lab</span><a href="https://github.com/[placeholder]" target="_blank" rel="noopener noreferrer" aria-label="RootCircuits on GitHub"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a><a href="https://instagram.com/[placeholder]" target="_blank" rel="noopener noreferrer" aria-label="RootCircuits on Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a><a href="https://youtube.com/[placeholder]" target="_blank" rel="noopener noreferrer" aria-label="RootCircuits on YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a></div><button type="button" class="hero-scroll-cue" aria-label="Scroll to explore the Vega II showcase"><span>Scroll to explore</span><span class="hero-scroll-line" aria-hidden="true"></span></button></div><div class="hero-visual"><div class="hero-logo-frame"><img class="logo-dark" src="logo-dark.png" alt="RootCircuits skull and circuit logo"></div></div></div></div><section><div class="wrap"><div class="eyebrow">Selected hardware</div><h2>Made for your workbench</h2><div class="grid">' + PRODUCTS.filter(p => p.feat).map(card).join("") + '</div><div class="row"><a class="btn" href="#/store">View all hardware</a></div></div></section>' + respBanner,
+      home: () => '<div class="wrap hero hx"><div class="hero-layout"><div class="hero-content"><div class="hero-kicker">Hardware for those who think beyond the ordinary.</div><h1 class="hero-headline">Explore the Unseen. <span class="hero-accent">Understand the Unknown.</span></h1><p class="hero-desc">Professional tools for wireless exploration, embedded security research, and understanding the technology that connects our world.</p><div class="row"><a class="btn p" href="#/store">Browse the store</a><a class="btn" href="#/flasher">Open web flasher</a></div><button type="button" class="hero-scroll-cue" aria-label="Scroll to explore the Vega II showcase"><span>Scroll to explore</span><span class="hero-scroll-line" aria-hidden="true"></span></button></div><div class="hero-visual"><div class="hero-logo-frame"><img class="logo-dark" src="logo-dark.png" alt="RootCircuits skull and circuit logo"></div></div></div></div><section><div class="wrap"><div class="eyebrow">Selected hardware</div><h2>Made for your workbench</h2><div class="grid">' + PRODUCTS.filter(p => p.feat).map(card).join("") + '</div><div class="row"><a class="btn" href="#/store">View all hardware</a></div></div></section>' + respBanner,
 
       store: () => '<section><div class="wrap"><div class="store-intro"><div class="eyebrow">RootCircuits store</div><h1>Hardware, made straightforward.</h1><p>Browse practical tools for embedded development and authorized security research. Compare products, check availability, and build your order.</p></div><div class="store-toolbar"><input class="srch" id="q" placeholder="Search products or specifications" aria-label="Search devices"><select id="so" aria-label="Sort products"><option value="f">Sort: Featured</option><option value="l">Price: Low to High</option><option value="h">Price: High to Low</option><option value="n">Newest First</option></select></div><div class="chips" id="ch"></div><p class="store-count" id="storeCount" aria-live="polite"></p><div class="grid" id="pg"></div><div class="rv" style="margin-top:52px"><div class="eyebrow">Ordering</div><h2>From selection to delivery</h2>' + flow + '</div></div></section>',
 
@@ -5011,6 +5051,7 @@
 
     function initChrome() {
       const footerHtml = `
+  <div class="hero-social" aria-label="RootCircuits on social media"><span class="hero-social-label">Follow the lab</span><a href="https://github.com/[placeholder]" target="_blank" rel="noopener noreferrer" aria-label="RootCircuits on GitHub"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a><a href="https://instagram.com/[placeholder]" target="_blank" rel="noopener noreferrer" aria-label="RootCircuits on Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a><a href="https://youtube.com/[placeholder]" target="_blank" rel="noopener noreferrer" aria-label="RootCircuits on YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a></div>
   <div class="footer-benefits" aria-label="RootCircuits service information">
     <div class="footer-benefit">
       <svg class="footer-benefit-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5-9 4.5-9-4.5Z"/><path d="M3 7.5v9L12 21l9-4.5v-9M12 12v9"/></svg>
